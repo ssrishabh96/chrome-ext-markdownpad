@@ -1,0 +1,67 @@
+MarkdownPad — Markdown Editor & Live Preview
+
+Write beautiful Markdown right in Chrome's side panel. Full GitHub Flavored Markdown support with live preview, document management, and export — all without leaving your browser.
+
+🚀 WHY MARKDOWNPAD?
+
+Unlike other Markdown editors that require separate apps or cloud accounts, MarkdownPad lives right inside Chrome. Open it alongside any webpage and start writing. Your documents are saved locally — no accounts, no cloud, no API keys.
+
+✍️ FULL MARKDOWN SUPPORT
+• GitHub Flavored Markdown (GFM) — the standard developers know and love
+• Headings, bold, italic, strikethrough, inline code
+• Fenced code blocks with language labels
+• Ordered and unordered lists with nesting
+• Task lists with checkboxes
+• Tables, blockquotes, horizontal rules
+• Links, images, highlights, superscript
+• Smart list continuation — press Enter to auto-continue lists
+
+👁️ LIVE PREVIEW
+• Real-time rendering as you type — no button clicks needed
+• Three view modes: editor only, split view, preview only
+• Resizable split pane — drag the divider to adjust
+• Beautiful, readable preview with full dark mode support
+
+📂 DOCUMENT MANAGER
+• Create unlimited documents with auto-save
+• Search across all your documents by title or content
+• Import .md and .txt files from your computer
+• Track word count and reading time per document
+• Auto-save with configurable interval (default: 3 seconds)
+
+📤 EXPORT OPTIONS
+• Download as Markdown (.md) or styled HTML (.html)
+• Copy rendered HTML to clipboard for pasting into rich text editors
+• Copy raw Markdown to clipboard
+
+🎨 FULLY CUSTOMIZABLE
+• Font size: 10px to 24px
+• Tab size: 2, 4, or 8 spaces
+• Editor font: System Mono, Menlo, Consolas, Fira Code
+• Line numbers, word wrap, spell check toggles
+• Theme: light, dark, or system-aware
+
+⌨️ KEYBOARD SHORTCUTS
+• Ctrl+Shift+M — Open MarkdownPad
+• Ctrl+B/I/K — Bold, Italic, Link
+• Ctrl+S — Save, Alt+P — Toggle preview, Alt+N — New document
+• Tab/Shift+Tab — Indent/Outdent
+
+🔗 CONTEXT MENU
+• Right-click selected text → "Send to MarkdownPad"
+• Right-click a link → Insert as Markdown link
+• Right-click an image → Insert as Markdown image
+
+🔒 PRIVACY FIRST
+• Zero cloud services — everything stays on your device
+• No accounts, no analytics, no tracking
+• Works completely offline
+• All documents in Chrome's local storage
+
+💡 PERFECT FOR
+• Writing README files and documentation
+• Drafting blog posts and articles
+• Taking notes while browsing
+• Quick Markdown reference and experimentation
+• Writing GitHub issues and pull request descriptions
+• Preparing content for static site generators

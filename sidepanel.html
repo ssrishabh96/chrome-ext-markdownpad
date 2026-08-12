@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarkdownPad</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <!-- ── Header / Toolbar ──────────────────────────── -->
+  <header class="mp-header">
+    <div class="mp-header-left">
+      <button id="docManagerBtn" class="mp-icon-btn" title="Documents (Ctrl+Shift+D)" aria-label="Document manager">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+      </button>
+      <span class="mp-doc-title" id="docTitle" contenteditable="true" spellcheck="false" title="Click to rename">Untitled</span>
+      <span class="mp-save-indicator" id="saveIndicator" aria-live="polite"></span>
+    </div>
+    <div class="mp-header-right">
+      <button id="viewEditorBtn" class="mp-view-btn active" title="Editor" aria-label="Editor view" data-view="editor">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </button>
+      <button id="viewSplitBtn" class="mp-view-btn" title="Split view" aria-label="Split view" data-view="split">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+      </button>
+      <button id="viewPreviewBtn" class="mp-view-btn" title="Preview" aria-label="Preview view" data-view="preview">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+      <div class="mp-separator"></div>
+      <button id="exportBtn" class="mp-icon-btn" title="Export" aria-label="Export menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+      <button id="settingsBtn" class="mp-icon-btn" title="Settings" aria-label="Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1.08 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1.08z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Formatting Toolbar ────────────────────────── -->
+  <div class="mp-toolbar" id="formattingToolbar">
+    <button class="mp-tool-btn" data-action="heading" title="Heading (Ctrl+H)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4v16"/><path d="M18 4v16"/><path d="M6 12h12"/></svg>
+      <span>H</span>
+    </button>
+    <button class="mp-tool-btn" data-action="bold" title="Bold (Ctrl+B)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/></svg>
+    </button>
+    <button class="mp-tool-btn" data-action="italic" title="Italic (Ctrl+I)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="4" x2="10" y2="4"/><line x1="14" y1="20" x2="5" y2="20"/><line x1="15" y1="4" x2="9" y2="20"/></svg>
+    </button>
+    <button class="mp-tool-btn" data-action="strikethrough" title="Strikethrough">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4H9a3 3 0 0 0-2.83 4"/><path d="M14 12a4 4 0 0 1 0 8H6"/><line x1="4" y1="12" x2="20" y2="12"/></svg>
+    </button>
+    <div class="mp-toolbar-sep"></div>
+    <button class="mp-tool-btn" data-action="code" title="Inline Code (Ctrl+`)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+    </button>
+    <button class="mp-tool-btn" data-action="codeblock" title="Code Block">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="9 8 5 12 9 16"/><polyline points="15 8 19 12 15 16"/></svg>
+    </button>
+    <button class="mp-tool-btn" data-action="link" title="Link (Ctrl+K)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+    </button>
+    <button class="mp-tool-btn" data-action="image" title="Image">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    </button>
+    <div class="mp-toolbar-sep"></div>
+    <button class="mp-tool-btn" data-action="ul" title="Unordered List">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
+    </button>
+    <button class="mp-tool-btn" data-action="ol" title="Ordered List">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><text x="2" y="8" font-size="8" fill="currentColor" font-family="sans-serif">1</text><text x="2" y="14" font-size="8" fill="currentColor" font-family="sans-serif">2</text><text x="2" y="20" font-size="8" fill="currentColor" font-family="sans-serif">3</text></svg>
+    </button>
+    <button class="mp-tool-btn" data-action="tasklist" title="Task List">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="6" height="6" rx="1"/><line x1="12" y1="8" x2="21" y2="8"/><polyline points="3 17 5 19 9 15"/><line x1="12" y1="17" x2="21" y2="17"/></svg>
+    </button>
+    <button class="mp-tool-btn" data-action="quote" title="Blockquote">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4z"/></svg>
+    </button>
+    <button class="mp-tool-btn" data-action="table" title="Table">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+    </button>
+    <button class="mp-tool-btn" data-action="hr" title="Horizontal Rule">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="2" y1="12" x2="22" y2="12"/></svg>
+    </button>
+  </div>
+
+  <!-- ── Main Content Area ─────────────────────────── -->
+  <div class="mp-content" id="contentArea">
+    <div class="mp-editor-pane" id="editorPane">
+      <div class="mp-line-numbers" id="lineNumbers" aria-hidden="true"></div>
+      <textarea id="editor" class="mp-editor" spellcheck="true" placeholder="Start writing Markdown..." aria-label="Markdown editor"></textarea>
+    </div>
+    <div class="mp-divider" id="divider" role="separator" aria-orientation="vertical" tabindex="0"></div>
+    <div class="mp-preview-pane" id="previewPane">
+      <div class="mp-preview-content markdown-body" id="previewContent" role="document" aria-label="Markdown preview"></div>
+    </div>
+  </div>
+
+  <!-- ── Status Bar ────────────────────────────────── -->
+  <footer class="mp-status-bar" id="statusBar">
+    <div class="mp-status-left">
+      <span id="wordCount" title="Word count">0 words</span>
+      <span class="mp-status-sep">|</span>
+      <span id="charCount" title="Character count">0 chars</span>
+      <span class="mp-status-sep">|</span>
+      <span id="readTime" title="Reading time">0 min read</span>
+    </div>
+    <div class="mp-status-right">
+      <span id="cursorPos">Ln 1, Col 1</span>
+    </div>
+  </footer>
+
+  <!-- ── Document Manager Overlay ──────────────────── -->
+  <div class="mp-overlay" id="docManagerOverlay" role="dialog" aria-label="Document manager" aria-hidden="true">
+    <div class="mp-modal mp-doc-modal">
+      <div class="mp-modal-header">
+        <h2>Documents</h2>
+        <button class="mp-icon-btn mp-close-btn" id="closeDocManager" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="mp-modal-actions">
+        <button class="mp-btn mp-btn-primary" id="newDocBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New Document
+        </button>
+        <button class="mp-btn mp-btn-secondary" id="importDocBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Import .md
+        </button>
+        <input type="file" id="importFileInput" accept=".md,.markdown,.txt" style="display:none" aria-hidden="true">
+      </div>
+      <div class="mp-doc-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="docSearchInput" placeholder="Search documents..." aria-label="Search documents">
+      </div>
+      <div class="mp-doc-list" id="docList" role="list" aria-label="Document list"></div>
+    </div>
+  </div>
+
+  <!-- ── Export Menu Overlay ───────────────────────── -->
+  <div class="mp-overlay" id="exportOverlay" role="dialog" aria-label="Export options" aria-hidden="true">
+    <div class="mp-modal mp-export-modal">
+      <div class="mp-modal-header">
+        <h2>Export</h2>
+        <button class="mp-icon-btn mp-close-btn" id="closeExport" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="mp-export-options">
+        <button class="mp-export-item" id="exportMd">
+          <div class="mp-export-icon">📝</div>
+          <div><strong>Markdown (.md)</strong><p>Raw Markdown file</p></div>
+        </button>
+        <button class="mp-export-item" id="exportHtml">
+          <div class="mp-export-icon">🌐</div>
+          <div><strong>HTML (.html)</strong><p>Styled HTML page</p></div>
+        </button>
+        <button class="mp-export-item" id="exportCopyHtml">
+          <div class="mp-export-icon">📋</div>
+          <div><strong>Copy HTML</strong><p>Copy rendered HTML to clipboard</p></div>
+        </button>
+        <button class="mp-export-item" id="exportCopyMd">
+          <div class="mp-export-icon">📄</div>
+          <div><strong>Copy Markdown</strong><p>Copy raw Markdown to clipboard</p></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Settings Overlay ──────────────────────────── -->
+  <div class="mp-overlay" id="settingsOverlay" role="dialog" aria-label="Settings" aria-hidden="true">
+    <div class="mp-modal mp-settings-modal">
+      <div class="mp-modal-header">
+        <h2>Settings</h2>
+        <button class="mp-icon-btn mp-close-btn" id="closeSettings" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="mp-settings-body">
+        <div class="mp-setting-group">
+          <label for="settingTheme">Theme</label>
+          <select id="settingTheme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+        <div class="mp-setting-group">
+          <label for="settingFontSize">Font Size</label>
+          <input type="range" id="settingFontSize" min="10" max="24" step="1">
+          <span id="fontSizeValue">14px</span>
+        </div>
+        <div class="mp-setting-group">
+          <label for="settingTabSize">Tab Size</label>
+          <select id="settingTabSize">
+            <option value="2">2 spaces</option>
+            <option value="4">4 spaces</option>
+            <option value="8">8 spaces</option>
+          </select>
+        </div>
+        <div class="mp-setting-group">
+          <label for="settingFont">Editor Font</label>
+          <select id="settingFont">
+            <option value="monospace">System Mono</option>
+            <option value="'Menlo', monospace">Menlo</option>
+            <option value="'Consolas', monospace">Consolas</option>
+            <option value="'Fira Code', monospace">Fira Code</option>
+          </select>
+        </div>
+        <div class="mp-setting-group mp-setting-toggle">
+          <label for="settingLineNumbers">Line Numbers</label>
+          <input type="checkbox" id="settingLineNumbers" checked>
+        </div>
+        <div class="mp-setting-group mp-setting-toggle">
+          <label for="settingWordWrap">Word Wrap</label>
+          <input type="checkbox" id="settingWordWrap" checked>
+        </div>
+        <div class="mp-setting-group mp-setting-toggle">
+          <label for="settingAutoSave">Auto-Save</label>
+          <input type="checkbox" id="settingAutoSave" checked>
+        </div>
+        <div class="mp-setting-group mp-setting-toggle">
+          <label for="settingSpellCheck">Spell Check</label>
+          <input type="checkbox" id="settingSpellCheck" checked>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast Notification ────────────────────────── -->
+  <div class="mp-toast" id="toast" role="alert" aria-live="assertive"></div>
+
+  <script src="engagement-tracker.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

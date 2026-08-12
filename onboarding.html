@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to MarkdownPad</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <div class="onboarding">
+    <div class="onboarding-container">
+      <!-- Step 1: Welcome -->
+      <div class="step active" id="step1">
+        <div class="step-icon">📝</div>
+        <h1>Welcome to MarkdownPad</h1>
+        <p class="step-subtitle">Your Markdown editor lives right in Chrome's side panel. Write, preview, and export — without ever leaving your browser.</p>
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon">✍️</div>
+            <div>
+              <strong>Write Markdown</strong>
+              <p>Full GFM support with syntax toolbar and keyboard shortcuts</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">👁️</div>
+            <div>
+              <strong>Live Preview</strong>
+              <p>See your formatted output update in real-time as you type</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">📂</div>
+            <div>
+              <strong>Document Manager</strong>
+              <p>Create, organize, and search unlimited documents</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🌙</div>
+            <div>
+              <strong>Dark Mode</strong>
+              <p>Follows your system theme or set it manually</p>
+            </div>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="nextStep()">Get Started</button>
+      </div>
+
+      <!-- Step 2: Permissions -->
+      <div class="step" id="step2">
+        <div class="step-icon">🔒</div>
+        <h1>Your Privacy Matters</h1>
+        <p class="step-subtitle">MarkdownPad is designed with privacy first. Here's what we access and why:</p>
+        <div class="permissions">
+          <div class="permission">
+            <div class="permission-icon">📋</div>
+            <div>
+              <strong>Side Panel</strong>
+              <p>To display the editor alongside your browsing</p>
+            </div>
+          </div>
+          <div class="permission">
+            <div class="permission-icon">💾</div>
+            <div>
+              <strong>Storage</strong>
+              <p>To save your documents locally on your device</p>
+            </div>
+          </div>
+          <div class="permission">
+            <div class="permission-icon">🔗</div>
+            <div>
+              <strong>Context Menu</strong>
+              <p>To send selected text, links, and images to MarkdownPad</p>
+            </div>
+          </div>
+        </div>
+        <div class="privacy-note">
+          <strong>🛡️ Zero cloud, zero tracking.</strong> All your documents stay on your device. Nothing is ever sent to any server.
+        </div>
+        <button class="btn-primary" onclick="nextStep()">Continue</button>
+      </div>
+
+      <!-- Step 3: Quick Start -->
+      <div class="step" id="step3">
+        <div class="step-icon">⌨️</div>
+        <h1>Quick Start</h1>
+        <p class="step-subtitle">A few shortcuts to make you productive instantly:</p>
+        <div class="shortcuts">
+          <div class="shortcut">
+            <kbd>Ctrl+Shift+M</kbd>
+            <span>Open MarkdownPad</span>
+          </div>
+          <div class="shortcut">
+            <kbd>Ctrl+B</kbd>
+            <span>Bold text</span>
+          </div>
+          <div class="shortcut">
+            <kbd>Ctrl+I</kbd>
+            <span>Italic text</span>
+          </div>
+          <div class="shortcut">
+            <kbd>Ctrl+K</kbd>
+            <span>Insert link</span>
+          </div>
+          <div class="shortcut">
+            <kbd>Ctrl+S</kbd>
+            <span>Save document</span>
+          </div>
+          <div class="shortcut">
+            <kbd>Alt+P</kbd>
+            <span>Toggle preview</span>
+          </div>
+          <div class="shortcut">
+            <kbd>Alt+N</kbd>
+            <span>New document</span>
+          </div>
+        </div>
+        <div class="tip">
+          <strong>💡 Tip:</strong> Right-click any text on a webpage and select "Send to MarkdownPad" to import it instantly.
+        </div>
+        <button class="btn-primary" onclick="finish()">Start Writing →</button>
+      </div>
+
+      <!-- Progress dots -->
+      <div class="progress-dots">
+        <span class="dot active" data-step="1"></span>
+        <span class="dot" data-step="2"></span>
+        <span class="dot" data-step="3"></span>
+      </div>
+    </div>
+  </div>
+  <script src="onboarding.js"></script>
+</body>
+</html>

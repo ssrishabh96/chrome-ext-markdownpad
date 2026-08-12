@@ -1,0 +1,1 @@
+Write and preview Markdown in Chrome's side panel. GFM support, live preview, document manager, dark mode, export to HTML — all offline, zero cloud.

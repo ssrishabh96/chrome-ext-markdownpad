@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "MarkdownPad — Markdown Editor & Live Preview",
+  "version": "1.0.0",
+  "description": "Write and preview Markdown in Chrome's side panel. GFM support, live preview, document management, export to HTML, dark mode, and keyboard shortcuts.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "commands",
+    "contextMenus",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+M",
+        "mac": "Command+Shift+M"
+      },
+      "description": "Toggle MarkdownPad side panel"
+    },
+    "new-document": {
+      "suggested_key": {
+        "default": "Alt+N"
+      },
+      "description": "Create a new document"
+    },
+    "toggle-preview": {
+      "suggested_key": {
+        "default": "Alt+P"
+      },
+      "description": "Toggle preview mode"
+    }
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "MarkdownPad — Markdown Editor & Live Preview"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "minimum_chrome_version": "116"
+}
